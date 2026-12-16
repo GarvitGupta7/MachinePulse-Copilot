@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/requirements.txt
+!backend/app/
+!backend/app/**
+!models/
+!models/metadata/
+!models/metadata/cmapss_fd001_baseline.json
+!models/rul/
+!models/rul/cmapss_fd001_baseline.joblib

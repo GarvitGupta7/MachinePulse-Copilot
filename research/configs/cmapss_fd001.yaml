@@ -1,0 +1,32 @@
+dataset: NASA C-MAPSS
+subset: FD001
+task: remaining_useful_life
+operating_conditions: 1
+fault_modes: 1
+train_units_expected: 100
+test_units_expected: 100
+rul_target:
+  type: piecewise_linear
+  cap_cycles: 125
+model:
+  estimator: HistGradientBoostingRegressor
+  learning_rate: 0.08
+  max_iter: 120
+  max_leaf_nodes: 31
+  l2_regularization: 1.0
+  early_stopping: false
+split:
+  strategy: engine_holdout
+  validation_fraction: 0.20
+  seed: 42
+validation:
+  observed_life_fractions:
+    - 0.5
+    - 0.7
+    - 0.9
+primary_metrics:
+  - MAE
+  - RMSE
+notes:
+  - Never split individual cycles from the same engine across train and validation.
+  - NASA test trajectories are truncated before failure; use RUL_FD001.txt for final test targets.
