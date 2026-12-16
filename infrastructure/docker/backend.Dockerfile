@@ -11,7 +11,6 @@ RUN pip install --no-cache-dir -r /app/backend/requirements.txt \
 
 COPY backend/app /app/backend/app
 COPY ml /app/ml
-COPY data/external/cmapss /app/data/external/cmapss
 COPY research/configs/cmapss_fd001.yaml /app/research/configs/cmapss_fd001.yaml
 COPY models/metadata/cmapss_fd001_baseline.json /app/models/metadata/cmapss_fd001_baseline.json
 COPY models/rul/cmapss_fd001_baseline.joblib /app/models/rul/cmapss_fd001_baseline.joblib

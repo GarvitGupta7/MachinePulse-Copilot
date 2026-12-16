@@ -3,6 +3,11 @@
 !backend/requirements.txt
 !backend/app/
 !backend/app/**
+!ml/
+!ml/**
+!research/
+!research/configs/
+!research/configs/cmapss_fd001.yaml
 !models/
 !models/metadata/
 !models/metadata/cmapss_fd001_baseline.json
