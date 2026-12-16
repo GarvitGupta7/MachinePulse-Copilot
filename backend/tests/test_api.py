@@ -1,10 +1,14 @@
 from fastapi.testclient import TestClient
 from uuid import uuid4
+import pytest
 
 from app.main import app
 
 
-client = TestClient(app)
+@pytest.fixture
+def client():
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 def register_simulation_device(client: TestClient) -> tuple[str, str]:
@@ -27,13 +31,13 @@ def register_simulation_device(client: TestClient) -> tuple[str, str]:
     return machine_id, device_id
 
 
-def test_health():
+def test_health(client: TestClient):
     response = client.get("/api/v1/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
 
 
-def test_canonical_sensor_event_ingestion():
+def test_canonical_sensor_event_ingestion(client: TestClient):
     machine_id, device_id = register_simulation_device(client)
     payload = {
         "device_id": device_id,
@@ -54,7 +58,7 @@ def test_canonical_sensor_event_ingestion():
     assert history.json()[0]["values"] == {"x": 0.12, "y": 0.34, "z": 0.97}
 
 
-def test_event_ingestion_broadcasts_to_machine_websocket():
+def test_event_ingestion_broadcasts_to_machine_websocket(client: TestClient):
     machine_id, device_id = register_simulation_device(client)
     payload = {
         "device_id": device_id,
@@ -72,7 +76,7 @@ def test_event_ingestion_broadcasts_to_machine_websocket():
         assert websocket.receive_json()["values"] == {"value": 44.5}
 
 
-def test_canonical_vibration_scalar_summary_is_valid():
+def test_canonical_vibration_scalar_summary_is_valid(client: TestClient):
     machine_id, device_id = register_simulation_device(client)
     payload = {
         "device_id": device_id,
@@ -129,7 +133,7 @@ def test_waveform_sample_requires_rate_and_a_single_axis():
             pass
 
 
-def test_cmapss_benchmark_model_registry_and_inference():
+def test_cmapss_benchmark_model_registry_and_inference(client: TestClient):
     response = client.get("/api/v1/research/models")
     assert response.status_code == 200
     model = next(
